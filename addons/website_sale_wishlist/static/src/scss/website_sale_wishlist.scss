@@ -1,0 +1,53 @@
+.oe_website_sale {
+    .td-wish-btn {
+        width: 140px;
+    }
+
+    div.css_not_available .o_add_wishlist_dyn {
+        display: none;
+    }
+
+    .o_add_wishlist_dyn {
+        &.disabled i::before {
+            content: "\f004";
+        }
+
+        &.btn-lg {
+            aspect-ratio: 1/1;
+            height: calc(#{$btn-padding-y-lg} * 2 + #{$btn-font-size-lg} * #{$btn-line-height} + #{$btn-border-width} * 2);
+        }
+    }
+}
+
+// XS size
+@include media-breakpoint-down(md) {
+    .oe_website_sale {
+        .td-wish-btn {
+            width: 100px;
+        }
+    }
+}
+
+#o_comparelist_table {
+    --gap: var(--o-wsale-products-grid-gap);
+
+    &.o_wsale_products_opt_layout_list article {
+        grid-column: auto/span 12;
+    }
+
+    &.o_wsale_products_opt_layout_catalog article {
+        position: relative;
+        grid-column: auto/span 6;
+
+        @include media-breakpoint-up(md) {
+            grid-column: auto/span 4;
+        }
+
+        @include media-breakpoint-up(lg) {
+            grid-column: auto/span 3;
+        }
+        @include media-breakpoint-up(xxl) {
+            grid-column: auto/span 2;
+        }
+    }
+}
